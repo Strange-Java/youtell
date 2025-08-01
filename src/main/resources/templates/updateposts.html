@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>优田儿童成长中心</title>
+    <!-- Styles -->
+    <link href="/static/assets/fontAwesome/css/fontawesome-all.min.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/themify-icons.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/mmc-chat.css" rel="stylesheet"/>
+    <link href="/static/assets/css/lib/sidebar.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/nixon.css" rel="stylesheet">
+    <link href="/static/assets/lib/lobipanel/css/lobipanel.min.css" rel="stylesheet">
+    <link href="/static/assets/css/style.css" rel="stylesheet">
+    <script src="/static/js/jquery-1.11.0.js"></script>
+</head>
+
+<body>
+<div class="sidebar sidebar-hide-to-small sidebar-shrink sidebar-gestures">
+    <div class="nano">
+        <div class="nano-content">
+            <ul>
+                <li>
+                    <a href="/home/"><i class="ti-bar-chart"></i> 统计数据</a>
+                </li>
+                <li>
+                    <a href="/teacher/"><i class="ti-user"></i> 教师管理</a>
+                </li>
+                <li>
+                    <a href="/child/"><i class="ti-user"></i> 幼儿管理</a>
+                </li>
+                <li class="active">
+                    <a href="/posts/"><i class="ti-desktop"></i> 岗位管理<span
+                            class="sidebar-collapse-icon ti-angle-right"></span></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- /# sidebar -->
+<div class="header">
+    <div class="pull-left">
+        <div class="logo">
+            <a>
+                <img id="logoImg" src="/static/img/yt1.png" data-logo_big="/static/img/yt1.png"
+                     data-logo_small="/static/img/yt3.png" alt="Nixon"/>
+            </a>
+        </div>
+        <div class="hamburger sidebar-toggle">
+            <span class="ti-menu"></span>
+        </div>
+    </div>
+    <div class="pull-right p-r-15">
+        <ul>
+            <li class="header-icon dib">
+                <img class="avatar-img" src="/static/assets/images/avatar/1.jpg" alt=""/>
+                <span class="user-avatar"><span th:text="${session.username}"></span>&nbsp;&nbsp;&nbsp;<i
+                        class="ti-angle-down f-s-10"></i></span>
+                <div class="drop-down dropdown-profile">
+                    <div class="dropdown-content-body">
+                        <ul>
+                            <li><a href="/exit/"><i class="ti-power-off"></i> <span>注销</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<!-- END chat Sidebar-->
+<div class="content-wrap">
+    <div class="main">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-8 p-0">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>岗位管理</h1>
+                        </div>
+                    </div>
+                </div>
+                <!-- /# column -->
+                <div class="col-lg-4 p-0">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <ol class="breadcrumb text-right">
+                                <li><a th:href="@{/update_posts/(pid=${c.pid})}">编辑岗位</a></li>
+                                <li class="active">岗位管理</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <!-- /# column -->
+            </div>
+            <!-- /# row -->
+            <div class="main-content">
+                <div class="row">
+                    <div class="card alert">
+                        <div class="card-header">
+                            <h4>编辑岗位</h4>
+                            <div class="card-header-right-icon">
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="basic-elements">
+                                <form id="updatePostForm">
+                                    <input type="hidden" name="pid" th:value="${c.pid}"/>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>岗位名称</label>
+                                                <input type="text" class="form-control" th:value="${c.pname}" name="pname" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>岗位工资</label>
+                                                <input class="form-control" type="text" th:value="${c.post_sal}" name="post_sal" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <button type="button" class="btn btn-success m-b-10 m-l-5" id="btnUpdate">确认修改</button>
+                                                <a href="/posts/" class="btn btn-warning m-b-10 m-l-5">返回</a>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <img src="/static/img/child.png" width="500"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /# main content -->Copyright &copy; 2024
+        </div>
+        <!-- /# container-fluid -->
+    </div>
+    <!-- /# main -->
+</div>
+<!-- /# content wrap -->
+<script src="/static/assets/js/lib/jquery.min.js"></script>
+<!-- jquery vendor -->
+<script src="/static/assets/js/lib/jquery.nanoscroller.min.js"></script>
+<!-- nano scroller -->
+<script src="/static/assets/js/lib/sidebar.js"></script>
+<!-- sidebar -->
+<script src="/static/assets/js/lib/bootstrap.min.js"></script>
+<!-- bootstrap -->
+<script src="/static/assets/js/lib/mmc-common.js"></script>
+<script src="/static/assets/js/lib/mmc-chat.js"></script>
+<!--  Chart js -->
+<script src="/static/assets/js/lib/chart-js/Chart.bundle.js"></script>
+<script src="/static/assets/js/lib/chart-js/chartjs-init.js"></script>
+<!-- // Chart js -->
+<!--  Datamap -->
+<script src="/static/assets/js/lib/datamap/d3.min.js"></script>
+<script src="/static/assets/js/lib/datamap/topojson.js"></script>
+<script src="/static/assets/js/lib/datamap/datamaps.world.min.js"></script>
+<script src="/static/assets/js/lib/datamap/datamap-init.js"></script>
+<script src="/static/assets/lib/lobipanel/js/lobipanel.js"></script>
+<!-- // Datamap -->
+<script src="/static/assets/js/scripts.js"></script>
+<!-- scripit init-->
+<script>
+    $(document).ready(function () {
+        $('#lobipanel-custom-control').lobiPanel({
+            reload: false,
+            close: false,
+            editTitle: false
+        });
+    });
+</script>
+<script>
+    $('#btnUpdate').click(function () {
+        const formData = {
+            pid: $('input[name="pid"]').val(),
+            pname: $('input[name="pname"]').val(),
+            post_sal: $('input[name="post_sal"]').val()
+        };
+
+        $.ajax({
+            url: '/api/v1/manager/posts/update',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(formData),
+            success: function (res) {
+                if (res.code === 200) {
+                    alert('修改成功');
+                    location.href = '/posts/';
+                } else {
+                    alert('修改失败：' + res.message);
+                }
+            },
+            error: function () {
+                alert('请求失败');
+            }
+        });
+    });
+</script>
+<style>
+    .copyrights {
+        text-indent: -9999px;
+        height: 0;
+        line-height: 0;
+        font-size: 0;
+        overflow: hidden;
+    }
+</style>
+<div class="copyrights">
+    <h3>&copy; 版权所有 | </h3>
+</div>
+</body>
+
+</html>

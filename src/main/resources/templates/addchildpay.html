@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>优田儿童成长中心</title>
+    <link href="/static/assets/fontAwesome/css/fontawesome-all.min.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/themify-icons.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/mmc-chat.css" rel="stylesheet"/>
+    <link href="/static/assets/css/lib/sidebar.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/nixon.css" rel="stylesheet">
+    <link href="/static/assets/lib/lobipanel/css/lobipanel.min.css" rel="stylesheet">
+    <link href="/static/assets/css/style.css" rel="stylesheet">
+    <script src="/static/js/jquery-1.11.0.js"></script>
+</head>
+
+<body>
+<div class="sidebar sidebar-hide-to-small sidebar-shrink sidebar-gestures">
+    <div class="nano">
+        <div class="nano-content">
+            <ul>
+                <li>
+                    <a href="/home/"><i class="ti-bar-chart"></i> 统计数据</a>
+                </li>
+                <li>
+                    <a href="/teacher/"><i class="ti-user"></i> 教师管理</a>
+                </li>
+                <li class="active">
+                    <a href="/child/"><i class="ti-user"></i> 幼儿管理<span
+                            class="sidebar-collapse-icon ti-angle-right"></span></a>
+                </li>
+                <li>
+                    <a href="/posts/"><i class="ti-desktop"></i> 岗位管理</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="header">
+    <div class="pull-left">
+        <div class="logo">
+            <a>
+                <img id="logoImg" src="/static/img/yt1.png" data-logo_big="/static/img/yt1.png"
+                     data-logo_small="/static/img/yt3.png" alt="Nixon"/>
+            </a>
+        </div>
+        <div class="hamburger sidebar-toggle">
+            <span class="ti-menu"></span>
+        </div>
+    </div>
+    <div class="pull-right p-r-15">
+        <ul>
+            <li class="header-icon dib">
+                <img class="avatar-img" src="/static/assets/images/avatar/1.jpg" alt=""/> <span
+                    class="user-avatar"><span th:text="${session.username}"></span>&nbsp;&nbsp;&nbsp;<i
+                    class="ti-angle-down f-s-10"></i></span>
+                <div class="drop-down dropdown-profile">
+                    <div class="dropdown-content-body">
+                        <ul>
+                            <li><a href="/exit/"><i class="ti-power-off"></i> <span>注销</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div class="content-wrap">
+    <div class="main">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-8 p-0">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>缴费管理</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 p-0">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <ol class="breadcrumb text-right">
+                                <a href="javascript:;" class="btn-link" style="font-size: 16px;" id="back">
+                                    <span class="glyphicon glyphicon-triangle-left" aria-hidden="true"></span>返回
+                                </a>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-content">
+                <div class="row">
+                    <div class="card alert">
+                        <div class="card-header">
+                            <h4>添加缴费</h4>
+                            <div class="card-header-right-icon">
+                            </div>
+                        </div>
+                        <script src="/static/js/CryptoJS.min.js"></script>
+                        <script src="/static/js/codes.js"></script>
+                        <div class="card-body">
+                            <div class="basic-elements">
+                                <form method="post" id="ff">
+                                    <div class="form-group">
+                                        <label>缴费人</label>
+                                        <span id="jname" class="form-control" style="background:#eee;"></span>
+                                        <input type="hidden" name="cid" id="cid">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>缴费方式</label>
+                                        <select id="cpway" name="cpway" class="form-control">
+                                            <option value="1">月付</option>
+                                            <option value="2">季度付</option>
+                                            <option value="0" selected>自定义</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>起始日期</label>
+                                        <input class="form-control" type="date" name="cpstart" id="cpstart" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>结束日期</label>
+                                        <input class="form-control" type="date" name="cpend" id="cpend" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>费用总计</label>
+                                        <input class="form-control" type="text" name="cmoney" required placeholder="请输入费用">
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="submit" class="btn btn-success" value="确认添加">
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            Copyright &copy; 2024
+        </div>
+    </div>
+</div>
+<script src="/static/assets/js/lib/jquery.min.js"></script>
+<script src="/static/assets/js/lib/jquery.nanoscroller.min.js"></script>
+<script src="/static/assets/js/lib/sidebar.js"></script>
+<script src="/static/assets/js/lib/bootstrap.min.js"></script>
+<script src="/static/assets/js/lib/mmc-common.js"></script>
+<script src="/static/assets/js/lib/mmc-chat.js"></script>
+<script src="/static/assets/js/lib/chart-js/Chart.bundle.js"></script>
+<script src="/static/assets/js/lib/chart-js/chartjs-init.js"></script>
+<script src="/static/assets/js/lib/datamap/d3.min.js"></script>
+<script src="/static/assets/js/lib/datamap/topojson.js"></script>
+<script src="/static/assets/js/lib/datamap/datamaps.world.min.js"></script>
+<script src="/static/assets/js/lib/datamap/datamap-init.js"></script>
+<script src="/static/assets/lib/lobipanel/js/lobipanel.js"></script>
+<script src="/static/assets/js/scripts.js"></script>
+<script>
+    function getQueryParam(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+    }
+
+    $(document).ready(function () {
+        var cid = getQueryParam('cid');
+        if (!cid) {
+            alert('缺少cid参数，无法查询用户信息');
+            return;
+        }
+
+        $('#back').click(function () {
+            window.history.back();
+        });
+
+
+        $.get('/api/v1/manager/childPay/checkname?id=' + cid, function (data) {
+            if (data && data.data && data.data.cname) {
+                $('#jname').text(data.data.cname);
+                $('#cid').val(data.data.cid);
+            } else {
+                alert('未找到该幼儿信息');
+            }
+        }).fail(function () {
+            alert('获取缴费人信息失败');
+        });
+
+        $('#ff').submit(function (e) {
+            e.preventDefault();
+
+            var jsonData = {
+                cid: $('#cid').val(),
+                cpway: $('#cpway').val(),
+                cpstart: $('#cpstart').val(),
+                cpend: $('#cpend').val(),
+                cmoney: $('input[name="cmoney"]').val()
+            };
+
+            $.ajax({
+                url: '/api/v1/manager/childPay/add',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(jsonData),
+                dataType: 'json',
+                success: function (res) {
+                    if (res.code === 200) {
+                        alert('新增缴费成功！缴费人：' + res.data.cname);
+
+                        window.location.href = '/child_pay?cid=' + encodeURIComponent(jsonData.cid);
+                    } else {
+                        alert('新增缴费失败：' + res.message);
+                    }
+                },
+                error: function () {
+                    alert('请求失败，请稍后重试');
+                }
+            });
+        });
+
+        $('#cpway').change(function () {
+            var cont = $(this).val();
+
+            function getMonth(d, m) {
+                let dt = new Date(d);
+                dt.setMonth(dt.getMonth() + m);
+                return dt;
+            }
+
+            function date_format(d) {
+                var y = d.getFullYear();
+                var m = d.getMonth() + 1;
+                var day = d.getDate();
+                if (m < 10) m = '0' + m;
+                if (day < 10) day = '0' + day;
+                return y + '-' + m + '-' + day;
+            }
+
+            switch (cont) {
+                case '1': // 月付
+                    $('#cpstart').prop('readonly', true);
+                    $('#cpend').prop('readonly', true);
+                    var start = new Date();
+                    var end = getMonth(start, 1);
+                    $('#cpstart').val(date_format(start));
+                    $('#cpend').val(date_format(end));
+                    break;
+                case '2': // 季度付
+                    $('#cpstart').prop('readonly', true);
+                    $('#cpend').prop('readonly', true);
+                    var start = new Date();
+                    var end = getMonth(start, 3);
+                    $('#cpstart').val(date_format(start));
+                    $('#cpend').val(date_format(end));
+                    break;
+                case '0': // 自定义
+                    $('#cpstart').prop('readonly', false);
+                    $('#cpend').prop('readonly', false);
+                    $('#cpstart').val('');
+                    $('#cpend').val('');
+                    break;
+            }
+        });
+
+        $('#cpway').trigger('change');
+
+    });
+
+</script>
+<style>
+    .copyrights {
+        text-indent: -9999px;
+        height: 0;
+        line-height: 0;
+        font-size: 0;
+        overflow: hidden;
+    }
+</style>
+<div class="copyrights">
+    <h3>&copy; 版权所有 | </h3>
+</div>
+</body>
+
+</html>

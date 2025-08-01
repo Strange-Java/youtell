@@ -1,0 +1,66 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+	<title>儿童成长中心</title>
+	<!-- Meta tag Keywords -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta charset="utf-8">
+	<script type="application/x-javascript">
+		addEventListener("load", function () {
+			setTimeout(hideURLbar, 0);
+		}, false);
+
+		function hideURLbar() {
+			window.scrollTo(0, 1);
+		}
+	</script>
+	<!-- Meta tag Keywords -->
+	<!-- css files -->
+	<link rel="stylesheet" href="/static/css/style.css" type="text/css" media="all" />
+	<!-- Style-CSS -->
+	<link rel="stylesheet" href="/static/css/font-awesome.css">
+	<!-- Font-Awesome-Icons-CSS -->
+	<!-- //css files -->
+</head>
+
+<body>
+	<!--header-->
+	<!--<div class="header-w3l">-->
+		<!--<h1>-->
+			<!--<img src="static/img/yt3.png" width="80" style="position: relative;top:15px;">-->
+			<!--<strong style="font-weight: 900">优田儿童成长中心</strong>-->
+		<!--</h1>-->
+	<!--</div>-->
+	<!--//header-->
+	<div class="main-content-agile">
+		<div class="sub-main-w3">
+			<h2><img src="/static/img/yt1.png"></h2>
+			<form action="/admin/" method="post">
+				<div class="pom-agile">
+					<span class="fa fa-user" aria-hidden="true"></span>
+					<input placeholder="请输入用户名" name="account" class="user" type="text" required="">
+				</div>
+				<div class="pom-agile">
+					<span class="fa fa-key" aria-hidden="true"></span>
+					<input placeholder="请输入密码" name="password" class="pass" type="password" required="">
+				</div>
+				<div class="sub-w3l">
+					<h3 th:if="${msg != null}" th:text="${msg}" style="font-weight: bold; color: #d02524;"></h3>
+					<div class="clear"></div>
+				</div>
+				<div class="right-w3l">
+					<input type="submit" value="登录">
+				</div>
+			</form>
+		</div>
+	</div>
+	<!--//main-->
+	<!--footer-->
+	<div class="footer">
+		<p>&copy; 版权所有 | </p>
+	</div>
+	<!--//footer-->
+</body>
+
+</html>

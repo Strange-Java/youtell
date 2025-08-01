@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>优田儿童成长中心</title>
+    <link href="/static/assets/fontAwesome/css/fontawesome-all.min.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/themify-icons.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/mmc-chat.css" rel="stylesheet"/>
+    <link href="/static/assets/css/lib/sidebar.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/nixon.css" rel="stylesheet">
+    <link href="/static/assets/lib/lobipanel/css/lobipanel.min.css" rel="stylesheet">
+    <link href="/static/assets/css/style.css" rel="stylesheet">
+    <link href="/static/css/datetime.css" rel="stylesheet">
+</head>
+
+<body>
+<div class="sidebar sidebar-hide-to-small sidebar-shrink sidebar-gestures">
+    <div class="nano">
+        <div class="nano-content">
+            <ul>
+                <li>
+                    <a href="/home/"><i class="ti-bar-chart"></i> 统计数据</a>
+                </li>
+                <li class="active">
+                    <a href="/teacher/"><i class="ti-user"></i> 教师管理<span
+                            class="sidebar-collapse-icon ti-angle-right"></span></a>
+                </li>
+                <li>
+                    <a href="/child/"><i class="ti-user"></i> 幼儿管理</a>
+                </li>
+                <li>
+                    <a href="/posts/"><i class="ti-desktop"></i> 岗位管理</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="header">
+    <div class="pull-left">
+        <div class="logo">
+            <a>
+                <img id="logoImg" src="/static/img/yt1.png" data-logo_big="/static/img/yt1.png"
+                     data-logo_small="/static/img/yt3.png" alt="Nixon"/>
+            </a>
+        </div>
+        <div class="hamburger sidebar-toggle">
+            <span class="ti-menu"></span>
+        </div>
+    </div>
+    <div class="pull-right p-r-15">
+        <ul>
+            <li class="header-icon dib">
+                <img class="avatar-img" src="/static/assets/images/avatar/1.jpg" alt=""/> <span
+                    class="user-avatar"><span th:text="${session.username}"></span>&nbsp;&nbsp;&nbsp;<i
+                    class="ti-angle-down f-s-10"></i></span>
+                <div class="drop-down dropdown-profile">
+                    <div class="dropdown-content-body">
+                        <ul>
+                            <li><a href="/exit/"><i class="ti-power-off"></i> <span>注销</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<div class="content-wrap">
+    <div class="main">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-8 p-0">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>教师管理</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 p-0">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <ol class="breadcrumb text-right">
+                                <a href="javascript:history.back()" class="btn-link" style="font-size: 16px;" id="back">
+                                    <span class="glyphicon glyphicon-triangle-left" aria-hidden="true"></span>返回
+                                </a>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-content">
+                <div class="row">
+                    <div class="card alert">
+                        <div class="card-header">
+                            <h4>编辑【<span th:text="${t.tname}"></span>】教师工资</h4>
+                            <div class="card-header-right-icon">
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="basic-elements">
+                                <form id="salary-form" th:action="@{/api/v1/manager/gsal/update}" method="post" th:object="${gsal}">
+                                <input type="hidden" th:name="tid" th:value="${t.tid}" />
+                                    <input type="hidden" th:name="sid" th:value="${gsal.sid}" />
+                                    <input type="hidden" th:name="ttype" th:value="${ttype}" />
+
+                                    <div class="form-group">
+                                        <label class="badge badge-dark">工资月份</label>
+                                        <input name="month" class="form-control" type="text" th:value="${gsal.month}" readonly>
+                                    </div>
+                                    <h5 class="badge badge-primary">基本工资部分</h5>
+                                    <div class="form-group">
+                                        <label>底薪</label>
+                                        <input class="form-control" type="text" placeholder="请输入教师底薪" th:value="${gsal.base_sal}" name="base_sal" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>社保补助</label>
+                                        <input class="form-control" type="text" placeholder="请输入社保补助" th:value="${gsal.subsidy}" name="subsidy" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>学历补助</label>
+                                        <input class="form-control" type="text" placeholder="请输入学历补助" th:value="${gsal.edu}" name="edu" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>全勤</label>
+                                        <input class="form-control" type="text" placeholder="请输入全勤数据" th:value="${gsal.full_time}" name="full_time" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>工龄</label>
+                                        <input id="tyear" class="form-control" type="text" placeholder="请输入教师工龄数据" th:value="${t.tyear}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>话补</label>
+                                        <input class="form-control" type="text" placeholder="请输入话补" th:value="${gsal.phone}" name="phone" required>
+                                    </div>
+
+                                    <h5 class="badge badge-pink">奖金部分</h5>
+                                    <div class="form-group">
+                                        <label>卫生奖</label>
+                                        <input class="form-control" type="text" placeholder="请输入卫生奖" th:value="${gsal.health}" name="health" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>安全奖</label>
+                                        <input class="form-control" type="text" placeholder="请输入教师安全奖" th:value="${gsal.safe}" name="safe" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>教育教学</label>
+                                        <input class="form-control" type="text" placeholder="请输入教师教育教学" th:value="${gsal.class_hour}" name="class_hour" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>家长服务</label>
+                                        <input class="form-control" type="text" placeholder="请输入家长服务奖" th:value="${gsal.parent}" name="parent" required>
+                                    </div>
+
+                                    <h5 class="badge badge-dark">延点班课时费</h5>
+                                    <div class="form-group">
+                                        <label>课时数</label>
+                                        <input class="form-control" type="text" placeholder="请输入课时数" th:value="${gsal.num}" name="num" required>
+                                    </div>
+
+                                    <h5 class="badge badge-pink">岗位工资</h5>
+                                    <div class="form-group">
+                                        <label>选择岗位</label>
+                                        <select class="form-control" name="post_sal" id="post-sal-select" required></select>
+                                    </div>
+                                    <input type="hidden" id="current-post-sal" th:value="${gsal.post_sal}" />
+
+                                    <h5 class="badge badge-pink">工龄工资</h5>
+                                    <div class="form-group">
+                                        <label>工龄工资(系统根据教师工龄生成)</label>
+                                        <input id="yearsal" class="form-control" type="text" value="0" placeholder="请输入工龄工资" name="year" readonly>
+                                    </div>
+
+                                    <h5 class="badge badge-primary">业绩提成</h5>
+                                    <div class="form-group">
+                                        <label>业绩奖金</label>
+                                        <input class="form-control" type="text" placeholder="请输入业绩奖金" th:value="${gsal.comm}" name="comm" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="submit" class="btn btn-success m-b-10 m-l-5" value="确认修改">
+                                        <a href="javascript:history.back()" class="btn btn-warning m-b-10 m-l-5">返回</a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            Copyright &copy; 2024
+        </div>
+    </div>
+</div>
+<script src="/static/assets/js/lib/jquery.min.js"></script>
+<script src="/static/assets/js/lib/jquery.nanoscroller.min.js"></script>
+<script src="/static/assets/js/lib/sidebar.js"></script>
+<script src="/static/assets/js/lib/bootstrap.min.js"></script>
+<script src="/static/assets/js/lib/mmc-common.js"></script>
+<script src="/static/assets/js/lib/mmc-chat.js"></script>
+<script src="/static/assets/js/lib/chart-js/Chart.bundle.js"></script>
+<script src="/static/assets/js/lib/chart-js/chartjs-init.js"></script>
+<script src="/static/assets/js/lib/datamap/d3.min.js"></script>
+<script src="/static/assets/js/lib/datamap/topojson.js"></script>
+<script src="/static/assets/js/lib/datamap/datamaps.world.min.js"></script>
+<script src="/static/assets/js/lib/datamap/datamap-init.js"></script>
+<script src="/static/assets/lib/lobipanel/js/lobipanel.js"></script>
+<script src="/static/assets/js/scripts.js"></script>
+<script src="/static/js/H-ui.min.js"></script>
+<script>
+    $(document).ready(function () {
+        var y = /*[[${t.tyear}]]*/ 0;
+        y = parseInt(y);
+        var money = 0;
+        if (y <= 12) {
+            money = 100;
+        } else if (y > 12 && y <= 24) {
+            money = 200
+        } else if (y > 24 && y <= 36) {
+            money = 300
+        } else if (y > 36) {
+            money = 400
+        }
+        $('#yearsal').val(money)
+        $.ajax({
+            url: '/api/v1/manager/posts/all',
+            method: 'GET',
+            success: function (res) {
+                if (res.code === 200) {
+                    const list = res.data;
+                    const select = $('#post-sal-select');
+                    const current = $('#current-post-sal').val();
+
+                    list.forEach(p => {
+                        const selected = p.post_sal == current ? 'selected' : '';
+                        const option = `<option value="${p.post_sal}" ${selected}>${p.pname}</option>`;
+                        select.append(option);
+                    });
+                } else {
+                    alert('岗位信息加载失败：' + res.message);
+                }
+            },
+            error: function () {
+                alert('岗位信息请求失败，请稍后再试');
+            }
+        });
+        $('#lobipanel-custom-control').lobiPanel({
+            reload: false,
+            close: false,
+            editTitle: false
+        });
+        $('#datetimepicker').datetimepicker({
+            language: 'zh-cn',
+            format: 'yyyy-mm',
+            autoclose: true,
+            todayBtn: true,
+            todayHighlight: true,
+            startView: 'year',
+            minView: 'year',
+            maxView: 'year'
+        });
+        $('#salary-form').on('submit', function (e) {
+            e.preventDefault();
+            $.ajax({
+                url: $(this).attr('action'),
+                method: 'POST',
+                data: $(this).serialize(),
+                success: function (res) {
+                    if (res.code === 200) {
+                        alert("修改成功！");
+                        window.location.href = document.referrer;
+                    } else {
+                        alert("修改失败：" + res.message);
+                    }
+                },
+                error: function () {
+                    alert("请求失败，请稍后再试！");
+                }
+            });
+        });
+    });
+</script>
+<style>
+    .copyrights {
+        text-indent: -9999px;
+        height: 0;
+        line-height: 0;
+        font-size: 0;
+        overflow: hidden;
+    }
+</style>
+<div class="copyrights">
+    <h3>&copy; 版权所有 | </h3>
+</div>
+</body>
+</html>
